@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Small File Test</title>
+</head>
+<body>
+    <h1>Test with Small File</h1>
+    <p>Try uploading a very small image file (under 1MB) to test if the basic upload mechanism works.</p>
+    
+    <form action="/test-upload" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Upload Small File</button>
+    </form>
+    
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const fileInput = document.querySelector('input[type="file"]');
+            const file = fileInput.files[0];
+            
+            if (file) {
+                const fileSizeMB = file.size / (1024 * 1024);
+                alert('File size: ' + fileSizeMB.toFixed(2) + ' MB');
+                
+                if (fileSizeMB > 2) {
+                    alert('File is too large! Please select a file under 2MB for this test.');
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
